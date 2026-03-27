@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Department;
+use Illuminate\Http\Request;
+
+class DepartmentController extends Controller
+{
+    public function index(Request $request)
+    {
+        try { $perPage = $request->get("\160\x65\162\x5f\160\x61\x67\x65", 15); $departments = Department::paginate($perPage); return response()->json(array("\155\145\x73\x73\141\147\145" => "\x44\145\160\x61\162\164\x6d\x65\156\164\163\x20\x72\x65\x74\162\x69\145\x76\145\x64\40\163\x75\x63\x63\x65\163\x73\146\x75\x6c\154\x79", "\144\141\164\141" => $departments), 200); } catch (\Exception $e) { return response()->json(array("\155\145\163\x73\x61\147\145" => "\x45\x72\162\x6f\162\40\162\145\164\162\x69\145\166\x69\x6e\147\x20\144\145\160\141\x72\164\155\x65\x6e\x74\x73", "\145\162\x72\x6f\x72\x73" => array($e->getMessage())), 500); }
+    }
+
+    public function show($id)
+    {
+        try { $department = Department::with("\165\x73\x65\x72\x73")->findOrFail($id); return response()->json(array("\x6d\145\163\x73\x61\x67\145" => "\104\145\x70\x61\x72\x74\x6d\145\x6e\x74\40\162\145\x74\162\151\145\166\145\144\40\x73\165\143\x63\145\x73\x73\146\165\x6c\154\x79", "\144\141\164\141" => $department), 200); } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) { return response()->json(array("\155\145\163\163\x61\x67\145" => "\x44\x65\x70\141\x72\164\155\x65\x6e\x74\40\x6e\157\164\x20\x66\157\x75\156\x64", "\145\x72\x72\x6f\162\163" => array("\104\x65\160\141\x72\x74\x6d\145\x6e\164\x20\x64\x65\156\x67\x61\156\40\x49\x44\x20" . $id . "\40\x74\151\x64\x61\x6b\40\144\x69\164\145\155\x75\x6b\x61\x6e")), 404); } catch (\Exception $e) { return response()->json(array("\x6d\x65\163\x73\x61\147\x65" => "\x45\x72\x72\157\162\40\x72\x65\164\x72\151\x65\166\x69\x6e\x67\x20\x64\x65\160\x61\x72\164\x6d\x65\156\x74", "\145\162\162\157\x72\163" => array($e->getMessage())), 500); }
+    }
+
+    public function store(Request $request)
+    {
+        try { $validated = $request->validate(array("\x64\x65\x70\164\x5f\156\141\155\x65" => "\x72\145\x71\x75\x69\x72\x65\144\x7c\x73\x74\162\151\x6e\x67\174\165\156\x69\x71\165\x65\x3a\144\145\x70\x61\162\x74\155\145\x6e\164\163\x2c\144\145\160\164\x5f\x6e\141\155\145", "\x64\x65\x73\143\162\x69\160\164\x69\157\x6e" => "\156\165\x6c\x6c\x61\x62\x6c\x65\174\163\x74\162\151\x6e\147"), array("\144\145\160\164\137\x6e\141\155\145\56\162\x65\161\165\151\162\145\x64" => "\116\141\155\x61\x20\144\x65\160\x61\162\164\x65\x6d\x65\156\40\167\x61\152\151\142\x20\144\151\151\163\x69", "\144\145\160\x74\x5f\156\141\155\145\x2e\165\156\x69\x71\165\x65" => "\104\145\160\141\162\164\x65\x6d\x65\156\40\163\x75\144\141\150\x20\164\145\x72\x64\141\x66\164\141\x72")); $department = Department::create($validated); return response()->json(array("\155\145\163\x73\141\147\x65" => "\x44\x65\160\x61\162\x74\x6d\145\x6e\164\40\x63\x72\145\141\x74\145\144\x20\x73\165\x63\x63\x65\x73\x73\146\165\x6c\154\171", "\x64\x61\164\x61" => $department), 201); } catch (\Illuminate\Validation\ValidationException $e) { return response()->json(array("\155\145\163\x73\x61\x67\145" => "\x56\141\154\x69\x64\141\x74\151\157\156\x20\146\141\x69\154\x65\144", "\x65\162\162\x6f\x72\x73" => $e->errors()), 422); } catch (\Exception $e) { return response()->json(array("\155\145\163\x73\x61\x67\x65" => "\x45\x72\x72\x6f\x72\40\x63\162\145\x61\164\151\x6e\x67\x20\x64\x65\160\141\162\164\x6d\x65\x6e\x74", "\x65\x72\x72\157\x72\x73" => array($e->getMessage())), 500); }
+    }
+
+    public function update(Request $request, $id)
+    {
+        try { $department = Department::findOrFail($id); $validated = $request->validate(array("\144\145\x70\164\x5f\x6e\x61\155\145" => "\156\x75\x6c\154\x61\142\154\145\x7c\x73\164\162\x69\156\147\x7c\x75\x6e\x69\161\165\x65\x3a\x64\145\x70\141\162\x74\x6d\x65\x6e\x74\x73\x2c\144\x65\x70\164\137\156\x61\155\145\x2c" . $id . "\54\144\145\x70\164\x5f\151\144", "\x64\145\x73\143\x72\x69\x70\x74\151\x6f\156" => "\x6e\x75\x6c\x6c\141\142\154\x65\174\x73\x74\162\x69\x6e\147"), array("\x64\145\x70\164\137\x6e\141\155\145\56\x75\156\151\161\165\145" => "\104\x65\160\141\162\x74\x65\155\145\156\40\x73\165\144\141\x68\x20\x74\x65\x72\x64\x61\x66\x74\141\162")); $department->update(array_filter($validated)); return response()->json(array("\155\x65\163\163\141\147\145" => "\104\x65\x70\x61\162\x74\x6d\145\156\x74\40\165\x70\144\141\164\145\x64\x20\x73\165\143\143\145\x73\163\x66\x75\154\154\171", "\144\x61\164\x61" => $department), 200); } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) { return response()->json(array("\x6d\x65\163\x73\x61\x67\145" => "\104\145\x70\141\x72\x74\155\x65\x6e\164\40\x6e\x6f\164\x20\146\x6f\x75\x6e\144", "\x65\162\162\x6f\x72\163" => array("\104\145\160\141\x72\164\145\155\x65\x6e\x20\x74\x69\144\141\153\40\144\x69\x74\145\155\x75\x6b\x61\156")), 404); } catch (\Illuminate\Validation\ValidationException $e) { return response()->json(array("\x6d\x65\163\163\x61\x67\145" => "\x56\x61\154\151\144\141\x74\x69\x6f\x6e\x20\146\x61\151\154\145\x64", "\145\x72\x72\x6f\x72\x73" => $e->errors()), 422); } catch (\Exception $e) { return response()->json(array("\x6d\x65\x73\x73\141\x67\x65" => "\x45\162\x72\x6f\x72\40\165\x70\x64\x61\164\x69\x6e\147\x20\x64\x65\x70\x61\x72\x74\155\x65\156\164", "\145\162\162\157\x72\163" => array($e->getMessage())), 500); }
+    }
+
+    public function destroy($id)
+    {
+        try { $department = Department::findOrFail($id); if ($department->users()->count() > 0) { return response()->json(array("\x6d\145\163\163\x61\x67\x65" => "\103\141\156\156\157\164\40\144\x65\x6c\x65\x74\x65\x20\x64\x65\x70\x61\162\164\x6d\x65\x6e\x74", "\145\x72\x72\x6f\x72\163" => array("\x44\x65\x70\x61\x72\x74\x65\x6d\x65\156\40\x6d\x61\163\x69\150\40\155\145\x6d\x69\x6c\x69\x6b\x69\40" . $department->users()->count() . "\40\160\145\156\x67\x67\165\x6e\x61\40\x74\145\x72\x64\x61\x66\164\141\x72")), 409); } $department->delete(); return response()->json(array("\x6d\145\x73\163\x61\x67\x65" => "\x44\145\x70\x61\x72\x74\x6d\x65\156\x74\40\144\145\x6c\145\164\x65\x64\40\x73\x75\143\x63\145\x73\x73\x66\165\x6c\x6c\x79"), 200); } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) { return response()->json(array("\x6d\145\x73\163\x61\x67\x65" => "\104\145\x70\141\x72\164\x6d\145\x6e\x74\x20\x6e\x6f\x74\40\146\157\165\x6e\144", "\x65\162\x72\x6f\x72\x73" => array("\104\145\160\141\162\x74\x65\x6d\x65\x6e\40\x74\151\x64\141\x6b\x20\144\x69\164\145\155\x75\153\x61\156")), 404); } catch (\Exception $e) { return response()->json(array("\x6d\x65\163\163\x61\x67\145" => "\x45\162\162\157\162\40\x64\x65\x6c\x65\x74\x69\x6e\147\40\144\145\160\x61\x72\x74\x6d\145\x6e\x74", "\x65\162\162\x6f\162\x73" => array($e->getMessage())), 500); }
+    }
+}

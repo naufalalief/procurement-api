@@ -1,0 +1,2 @@
+<?php
+ namespace App\Models; use Illuminate\Database\Eloquent\Model; use Illuminate\Database\Eloquent\Relations\HasMany; class Role extends Model { protected $primaryKey = "\x72\157\154\x65\x5f\x69\144"; protected $fillable = array("\x72\157\154\x65"); public function users() : HasMany { return $this->hasMany(User::class, "\x72\x6f\154\145\x5f\x69\x64"); } }

@@ -1,0 +1,2 @@
+<?php
+ use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema; return new class extends Migration { public function up() : void { Schema::create("\x64\x65\160\x61\x72\164\x6d\145\x6e\x74\163", function (Blueprint $table) { $table->id("\x64\x65\160\141\162\x74\155\145\x6e\164\137\x69\144"); $table->string("\144\145\x70\141\162\x74\x6d\145\156\164"); $table->timestamps(); }); } public function down() : void { Schema::dropIfExists("\x64\x65\160\141\162\x74\155\145\156\164\163"); } };

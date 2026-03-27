@@ -1,0 +1,2 @@
+<?php
+ namespace App\Models; use Illuminate\Database\Eloquent\Model; use Illuminate\Database\Eloquent\Relations\HasMany; class Vendor extends Model { protected $primaryKey = "\166\145\x6e\144\x6f\162\137\151\144"; protected $fillable = array("\166\145\x6e\x64\x6f\162", "\x61\x64\144\x72\x65\163\x73", "\160\x68\x6f\x6e\x65", "\145\x6d\141\151\x6c"); public function procurements() : HasMany { return $this->hasMany(Procurement::class, "\166\x65\x6e\x64\x6f\162\x5f\151\144"); } }

@@ -1,0 +1,2 @@
+<?php
+ namespace App\Models; use Illuminate\Database\Eloquent\Model; use Illuminate\Database\Eloquent\Relations\HasMany; class Department extends Model { protected $primaryKey = "\144\x65\x70\141\x72\164\155\x65\x6e\164\137\x69\x64"; protected $fillable = array("\144\145\x70\141\162\x74\155\145\156\x74"); public function users() : HasMany { return $this->hasMany(User::class, "\144\x65\160\x61\x72\164\155\x65\156\164\x5f\151\144"); } public function requests() : HasMany { return $this->hasMany(Request::class, "\x64\x65\x70\x61\x72\164\x6d\x65\x6e\x74\137\x69\144"); } }
